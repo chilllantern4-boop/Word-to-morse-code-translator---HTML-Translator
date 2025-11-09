@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Morse Code Translator</title>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Roboto', sans-serif;
+      background: linear-gradient(135deg, #667eea, #764ba2);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      margin: 0;
+      color: #fff;
+      padding: 20px;
+    }
+
+    h1 {
+      margin-bottom: 30px;
+      text-align: center;
+      font-weight: 700;
+      text-shadow: 1px 1px 4px rgba(0,0,0,0.4);
+    }
+
+    input, button, textarea {
+      font-size: 16px;
+      border: none;
+      outline: none;
+      border-radius: 12px;
+      padding: 12px 16px;
+      margin: 10px 0;
+    }
+
+    input {
+      width: 100%;
+      max-width: 400px;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.3);
+    }
+
+    textarea {
+      width: 100%;
+      max-width: 400px;
+      height: 120px;
+      resize: none;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.3);
+    }
+
+    button {
+      cursor: pointer;
+      background: #ff6b81;
+      color: #fff;
+      font-weight: bold;
+      transition: 0.3s;
+      width: 200px;
+      max-width: 100%;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.3);
+    }
+
+    button:hover {
+      background: #ff4757;
+      transform: translateY(-2px);
+    }
+
+    .container {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      width: 100%;
+      max-width: 400px;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Morse Code Translator</h1>
+
+  <div class="container">
+    <input type="text" id="wordInput" placeholder="Type your word or sentence">
+    <button onclick="translateMorse()">Translate</button>
+    <textarea id="morseOutput" placeholder="Morse code will appear here" readonly></textarea>
+    <button onclick="copyMorse()">Copy Morse Code</button>
+  </div>
+
+  <script>
+    const morseDict = {
+      "A": ".-", "B": "-...", "C": "-.-.", "D": "-..",
+      "E": ".", "F": "..-.", "G": "--.", "H": "....",
+      "I": "..", "J": ".---", "K": "-.-", "L": ".-..",
+      "M": "--", "N": "-.", "O": "---", "P": ".--.",
+      "Q": "--.-", "R": ".-.", "S": "...", "T": "-",
+      "U": "..-", "V": "...-", "W": ".--", "X": "-..-",
+      "Y": "-.--", "Z": "--..",
+      "0": "-----", "1": ".----", "2": "..---", "3": "...--",
+      "4": "....-", "5": ".....", "6": "-....", "7": "--...",
+      "8": "---..", "9": "----.",
+      " ": "/"
+    };
+
+    function translateMorse() {
+      let input = document.getElementById("wordInput").value.toUpperCase();
+      let morseResult = "";
+
+      for (let char of input) {
+        if (morseDict[char]) {
+          morseResult += morseDict[char] + " ";
+        }
+      }
+
+      document.getElementById("morseOutput").value = morseResult.trim();
+    }
+
+    function copyMorse() {
+      const output = document.getElementById("morseOutput");
+      output.select();
+      output.setSelectionRange(0, 99999);
+      document.execCommand("copy");
+      alert("Morse code copied!");
+    }
+  </script>
+
+</body>
+</html>
